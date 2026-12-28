@@ -1,0 +1,476 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
+}
+
+.brand-gradient {
+    background: linear-gradient(135deg, #007bff 0%, #ff6600 100%);
+}
+
+.brand-text-gradient {
+    background: linear-gradient(135deg, #007bff 0%, #ff6600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   ELECTRAPOWER-INSPIRED CORPORATE ENGINEERING THEME
+   Montserrat · Electric Blue #007BFF · Signal Orange #FF6600
+   Charcoal #1C1C1C · Crisp White & #F7F7F7 Surfaces
+   ========================================================= */
+.ep-site {
+    --ep-blue: #007bff;
+    --ep-blue-deep: #034470;
+    --ep-orange: #ff6600;
+    --ep-orange-hover: #ff7f45;
+    --ep-dark: #1c1c1c;
+    --ep-light: #f7f7f7;
+    --ep-pill: #f2f2f2;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.ep-btn-orange {
+    background-color: #ff6600;
+    color: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 8px 22px -6px rgba(255, 102, 0, 0.45);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ep-btn-orange:hover {
+    background-color: #ff7f45;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -8px rgba(255, 102, 0, 0.55);
+}
+
+.ep-btn-blue {
+    background-color: #007bff;
+    color: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 8px 22px -6px rgba(0, 123, 255, 0.42);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ep-btn-blue:hover {
+    background-color: #0066d6;
+    transform: translateY(-2px);
+}
+
+.ep-btn-pill {
+    background-color: #f2f2f2;
+    color: #1c1c1c;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ep-btn-pill:hover {
+    background-color: #007bff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Signature Electrapower Card */
+.ep-card {
+    background-color: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.055);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.ep-card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 123, 255, 0.3);
+    box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.14);
+}
+
+/* Hero Banner Slides */
+.ep-slide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.ep-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Soft image zoom hover */
+.ep-img-zoom {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .ep-img-zoom {
+    transform: scale(1.06);
+}
+
+/* Scroll Reveal */
+.ep-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle dot pattern for testimonial background */
+.ep-map-bg {
+    background-color: #f7f7f7;
+    background-image: radial-gradient(rgba(0, 123, 255, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ep-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .ep-slide {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   ADMIN PANEL CURATED COLOR THEMES (5 Palettes)
+   ========================================================= */
+:root,
+html[data-admin-theme="sapphire"] {
+    --adm-bg: #eef4fb;
+    --adm-topbar: rgba(255, 255, 255, 0.86);
+    --adm-card: #ffffff;
+    --adm-card-soft: #f5f9ff;
+    --adm-border: rgba(15, 42, 74, 0.10);
+    --adm-text: #0f172a;
+    --adm-text-muted: #526484;
+    --adm-input-bg: #ffffff;
+    --adm-sidebar-from: #0a2540;
+    --adm-sidebar-via: #0e3054;
+    --adm-sidebar-to: #081c33;
+    --adm-accent: #0284c7;
+    --adm-accent-2: #2563eb;
+    --adm-accent-soft: rgba(2, 132, 199, 0.12);
+    --adm-accent-text: #0369a1;
+    --adm-hero-from: #0a2540;
+    --adm-hero-via: #123c69;
+    --adm-hero-to: #0c2d52;
+}
+
+html[data-admin-theme="indigo"] {
+    --adm-bg: #f4f5fb;
+    --adm-topbar: rgba(255, 255, 255, 0.86);
+    --adm-card: #ffffff;
+    --adm-card-soft: #f8f9fd;
+    --adm-border: rgba(30, 41, 59, 0.10);
+    --adm-text: #111827;
+    --adm-text-muted: #64748b;
+    --adm-input-bg: #ffffff;
+    --adm-sidebar-from: #14182b;
+    --adm-sidebar-via: #1a2038;
+    --adm-sidebar-to: #0f1324;
+    --adm-accent: #4f46e5;
+    --adm-accent-2: #06b6d4;
+    --adm-accent-soft: rgba(79, 70, 229, 0.11);
+    --adm-accent-text: #4338ca;
+    --adm-hero-from: #14182b;
+    --adm-hero-via: #232854;
+    --adm-hero-to: #14182b;
+}
+
+html[data-admin-theme="emerald"] {
+    --adm-bg: #eff8f5;
+    --adm-topbar: rgba(255, 255, 255, 0.86);
+    --adm-card: #ffffff;
+    --adm-card-soft: #f4fbf8;
+    --adm-border: rgba(6, 78, 59, 0.11);
+    --adm-text: #0f2922;
+    --adm-text-muted: #4b6b63;
+    --adm-input-bg: #ffffff;
+    --adm-sidebar-from: #072922;
+    --adm-sidebar-via: #0b382f;
+    --adm-sidebar-to: #051e19;
+    --adm-accent: #059669;
+    --adm-accent-2: #0d9488;
+    --adm-accent-soft: rgba(5, 150, 105, 0.12);
+    --adm-accent-text: #047857;
+    --adm-hero-from: #062c24;
+    --adm-hero-via: #0d4a3d;
+    --adm-hero-to: #062c24;
+}
+
+html[data-admin-theme="amethyst"] {
+    --adm-bg: #f6f3fb;
+    --adm-topbar: rgba(255, 255, 255, 0.86);
+    --adm-card: #ffffff;
+    --adm-card-soft: #faf7fe;
+    --adm-border: rgba(88, 28, 135, 0.10);
+    --adm-text: #1e1433;
+    --adm-text-muted: #65597d;
+    --adm-input-bg: #ffffff;
+    --adm-sidebar-from: #1d1330;
+    --adm-sidebar-via: #281a42;
+    --adm-sidebar-to: #150d24;
+    --adm-accent: #7c3aed;
+    --adm-accent-2: #db2777;
+    --adm-accent-soft: rgba(124, 58, 237, 0.11);
+    --adm-accent-text: #6d28d9;
+    --adm-hero-from: #1e1333;
+    --adm-hero-via: #351f5c;
+    --adm-hero-to: #1e1333;
+}
+
+html[data-admin-theme="midnight"] {
+    --adm-bg: #080d1a;
+    --adm-topbar: rgba(15, 23, 42, 0.82);
+    --adm-card: #10182b;
+    --adm-card-soft: rgba(255, 255, 255, 0.035);
+    --adm-border: rgba(148, 163, 184, 0.14);
+    --adm-text: #f1f5f9;
+    --adm-text-muted: #94a3b8;
+    --adm-input-bg: #090e1c;
+    --adm-sidebar-from: #0c1324;
+    --adm-sidebar-via: #111b33;
+    --adm-sidebar-to: #090e1c;
+    --adm-accent: #38bdf8;
+    --adm-accent-2: #6366f1;
+    --adm-accent-soft: rgba(56, 189, 248, 0.14);
+    --adm-accent-text: #38bdf8;
+    --adm-hero-from: #0f172a;
+    --adm-hero-via: #1a2548;
+    --adm-hero-to: #0f172a;
+}
+
+/* Admin Shell Theme Bindings */
+body.admin-shell {
+    background-color: var(--adm-bg);
+    color: var(--adm-text);
+}
+
+.admin-sidebar-shell {
+    background: linear-gradient(180deg, var(--adm-sidebar-from) 0%, var(--adm-sidebar-via) 50%, var(--adm-sidebar-to) 100%);
+}
+
+.admin-hero-card {
+    background: linear-gradient(135deg, var(--adm-hero-from) 0%, var(--adm-hero-via) 52%, var(--adm-hero-to) 100%);
+}
+
+.admin-accent-btn {
+    background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-2) 100%);
+}
+
+.admin-accent-soft {
+    background-color: var(--adm-accent-soft);
+    color: var(--adm-accent-text);
+}
+
+.admin-topbar {
+    background-color: var(--adm-topbar) !important;
+    border-color: var(--adm-border) !important;
+    color: var(--adm-text);
+}
+
+.admin-surface {
+    background-color: var(--adm-card) !important;
+    border-color: var(--adm-border) !important;
+    color: var(--adm-text);
+}
+
+.admin-surface-soft {
+    background-color: var(--adm-card-soft) !important;
+    border-color: var(--adm-border) !important;
+}
+
+.admin-surface h1,
+.admin-surface h2,
+.admin-surface h3,
+.admin-surface h4,
+.admin-surface label,
+.admin-surface .text-slate-900,
+.admin-surface .text-slate-800 {
+    color: var(--adm-text) !important;
+}
+
+.admin-surface .text-slate-600,
+.admin-surface .text-slate-500 {
+    color: var(--adm-text-muted) !important;
+}
+
+.admin-surface input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+.admin-surface textarea,
+.admin-surface select {
+    background-color: var(--adm-input-bg) !important;
+    border-color: var(--adm-border) !important;
+    color: var(--adm-text) !important;
+}
+
+.admin-surface thead {
+    background-color: var(--adm-card-soft) !important;
+}
+
+.admin-surface .divide-slate-100 > :not(:last-child),
+.admin-surface .border-slate-100,
+.admin-surface .border-slate-200 {
+    border-color: var(--adm-border) !important;
+}
+
+html[data-admin-theme="midnight"] .admin-surface .bg-slate-50,
+html[data-admin-theme="midnight"] .admin-surface .bg-slate-50\/70 {
+    background-color: var(--adm-card-soft) !important;
+}
+
+/* Modern Admin Panel Keyframes & Micro-interactions */
+@keyframes adminEnterUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatOrb {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(12px, -14px) scale(1.05);
+    }
+}
+
+@keyframes shimmerSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(220%);
+    }
+}
+
+@keyframes toastProgress {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+.animate-enter {
+    opacity: 0;
+    animation: adminEnterUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--stagger, 0) * 50ms);
+}
+
+.animate-float-orb {
+    animation: floatOrb 9s ease-in-out infinite;
+}
+
+.admin-card-interactive {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.admin-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.14);
+}
+
+.sidebar-nav-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sidebar-nav-card:hover {
+    transform: translateX(3px);
+}
+
+.sidebar-nav-card-active {
+    background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-2) 100%);
+    box-shadow: 0 10px 24px -8px var(--adm-accent), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-nav-card-active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+    animation: shimmerSweep 3.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.toast-bar {
+    transform-origin: left;
+    animation: toastProgress 5s linear forwards;
+}
+
+/* Custom Sleek Scrollbars */
+.admin-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+.admin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.admin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.24);
+    border-radius: 9999px;
+}
+
+/* Sidebar Collapsed Rail State */
+@media (min-width: 1024px) {
+    body.sidebar-collapsed #adminSidebarWrapper {
+        width: 5.5rem;
+    }
+    body.sidebar-collapsed #adminMainContent {
+        padding-left: 5.5rem;
+    }
+    body.sidebar-collapsed .sidebar-label,
+    body.sidebar-collapsed .sidebar-section-title,
+    body.sidebar-collapsed .sidebar-badge,
+    body.sidebar-collapsed .sidebar-brand-text,
+    body.sidebar-collapsed .sidebar-search-btn-text {
+        display: none;
+    }
+    body.sidebar-collapsed .sidebar-nav-card {
+        justify-content: center;
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+    body.sidebar-collapsed .sidebar-group-card {
+        padding: 0.4rem;
+    }
+    body.sidebar-collapsed .body-collapsed-logo {
+        display: flex;
+    }
+}
