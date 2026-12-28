@@ -6,9 +6,10 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Outfit', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
@@ -20,10 +21,12 @@
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
     }
 
     h1, h2, h3, h4 {
         font-family: var(--font-display);
+        text-wrap: balance;
     }
 }
 
@@ -32,89 +35,459 @@
 }
 
 .brand-text-gradient {
-    background: linear-gradient(135deg, #007bff 0%, #ff6600 100%);
+    background: linear-gradient(135deg, #3b9bff 0%, #ff7a1a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 /* =========================================================
-   ELECTRAPOWER-INSPIRED CORPORATE ENGINEERING THEME
-   Montserrat · Electric Blue #007BFF · Signal Orange #FF6600
-   Charcoal #1C1C1C · Crisp White & #F7F7F7 Surfaces
+   HALWILL EDITORIAL LAYOUT — ROYAL SAPPHIRE & CRISP WHITE
+   Outfit (800/900 Poster Display) · DM Sans · JetBrains Mono
+   Sapphire #0B3B6B · Electric Blue #007BFF · Signal Orange #FF6600
    ========================================================= */
 .ep-site {
+    --hw-navy: #0b2545;
+    --hw-sapphire: #0b3b6b;
+    --hw-royal: #0f5298;
+    --hw-blue: #007bff;
+    --hw-orange: #ff6600;
+    --hw-ice: #f4f8fc;
+    --hw-white: #ffffff;
+    --hw-muted: #52647a;
+    --hw-line: rgba(11, 37, 69, 0.12);
     --ep-blue: #007bff;
-    --ep-blue-deep: #034470;
     --ep-orange: #ff6600;
-    --ep-orange-hover: #ff7f45;
-    --ep-dark: #1c1c1c;
-    --ep-light: #f7f7f7;
-    --ep-pill: #f2f2f2;
     background-color: #ffffff;
-    color: #333333;
+    color: #16263b;
 }
 
+.font-display {
+    font-family: var(--font-display);
+}
+
+.font-mono-label {
+    font-family: var(--font-mono);
+}
+
+/* Scroll Progress Hairline */
+.ep-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #007bff 0%, #3b9bff 55%, #ff6600 100%);
+    z-index: 60;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Header States: Translucent Over Sapphire Hero -> Crisp White on Scroll */
+.hw-header {
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.3s ease;
+}
+
+.hw-header-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hw-header-overlay .hw-nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+.hw-header-overlay .hw-nav-link:hover,
+.hw-header-overlay .hw-nav-link.is-active {
+    color: #ffffff;
+}
+.hw-header-overlay .hw-nav-underline {
+    background-color: #ff6600;
+}
+.hw-header-overlay .hw-logo-light {
+    display: inline-flex;
+}
+.hw-header-overlay .hw-logo-dark {
+    display: none;
+}
+.hw-header-overlay .hw-menu-btn {
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+.hw-header-overlay .hw-header-cta {
+    background-color: #ff6600;
+    color: #ffffff;
+    border-color: #ff6600;
+}
+.hw-header-overlay .hw-header-cta:hover {
+    background-color: #ffffff;
+    color: #0b2545;
+    border-color: #ffffff;
+}
+.hw-header-overlay .hw-topbar {
+    background-color: rgba(8, 39, 71, 0.72);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.hw-header-overlay.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(11, 37, 69, 0.1);
+    box-shadow: 0 10px 30px -16px rgba(11, 37, 69, 0.18);
+}
+
+.hw-header-overlay.is-scrolled .hw-nav-link,
+.hw-header-solid .hw-nav-link {
+    color: #334155;
+}
+.hw-header-overlay.is-scrolled .hw-nav-link:hover,
+.hw-header-overlay.is-scrolled .hw-nav-link.is-active,
+.hw-header-solid .hw-nav-link:hover,
+.hw-header-solid .hw-nav-link.is-active {
+    color: #007bff;
+}
+.hw-header-overlay.is-scrolled .hw-nav-underline,
+.hw-header-solid .hw-nav-underline {
+    background: linear-gradient(90deg, #007bff 0%, #ff6600 100%);
+}
+.hw-header-overlay.is-scrolled .hw-logo-light,
+.hw-header-solid .hw-logo-light {
+    display: none;
+}
+.hw-header-overlay.is-scrolled .hw-logo-dark,
+.hw-header-solid .hw-logo-dark {
+    display: inline-flex;
+}
+.hw-header-overlay.is-scrolled .hw-menu-btn,
+.hw-header-solid .hw-menu-btn {
+    border-color: rgba(11, 37, 69, 0.2);
+    background-color: #f4f8fc;
+    color: #0b2545;
+}
+.hw-header-overlay.is-scrolled .hw-header-cta,
+.hw-header-solid .hw-header-cta {
+    background-color: #0b3b6b;
+    color: #ffffff;
+    border-color: #0b3b6b;
+}
+.hw-header-overlay.is-scrolled .hw-header-cta:hover,
+.hw-header-solid .hw-header-cta:hover {
+    background-color: #ff6600;
+    border-color: #ff6600;
+    color: #ffffff;
+}
+.hw-header-overlay.is-scrolled .hw-topbar,
+.hw-header-solid .hw-topbar {
+    background-color: #0b3b6b;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hw-header-solid {
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(11, 37, 69, 0.1);
+    box-shadow: 0 6px 24px -16px rgba(11, 37, 69, 0.15);
+}
+
+/* Sleek Editorial Accent Divider (Draws Left-to-Right) */
+.hw-bar {
+    position: relative;
+    height: 2px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.22);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+    overflow: hidden;
+}
+
+.hw-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 140px;
+    background: linear-gradient(90deg, #ff6600 0%, #3b9bff 100%);
+}
+
+.hw-bar.hw-bar-accent {
+    background: linear-gradient(90deg, #007bff 0%, #ff6600 100%);
+    height: 3px;
+}
+
+.hw-bar.hw-bar-accent::before {
+    display: none;
+}
+
+.hw-bar.is-visible,
+.hw-hero-loaded .hw-bar-hero {
+    transform: scaleX(1);
+}
+
+/* Poster Headline Mask Reveal */
+.hw-mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+}
+
+.hw-mask-inner {
+    display: block;
+    transform: translateY(112%);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease;
+}
+
+.ep-slide.is-active .hw-mask-inner {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.ep-slide.is-active .hw-delay-1 { transition-delay: 80ms; }
+.ep-slide.is-active .hw-delay-2 { transition-delay: 190ms; }
+
+/* Underlined Halwill Contact & Editorial Links */
+.hw-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-bottom: 3px;
+    border-bottom: 2px solid currentColor;
+    transition: opacity 0.25s ease, gap 0.25s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.25s ease, color 0.25s ease;
+}
+
+.hw-underline:hover {
+    gap: 0.8rem;
+    opacity: 0.85;
+}
+
+.hw-link-sweep {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 4px;
+}
+
+.hw-link-sweep::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: currentColor;
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hw-link-sweep:hover::after {
+    transform: scaleX(0.35);
+    transform-origin: right center;
+}
+
+/* Sharp Halwill Buttons in Brand Sapphire & Orange */
+.hw-btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: #ffffff;
+    color: #0b2545;
+    border: 2px solid #ffffff;
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hw-btn-light:hover {
+    background-color: #ff6600;
+    border-color: #ff6600;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.hw-btn-navy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: #0b3b6b;
+    color: #ffffff;
+    border: 2px solid #0b3b6b;
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hw-btn-navy:hover {
+    background-color: #ff6600;
+    border-color: #ff6600;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.hw-btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hw-btn-outline-light:hover {
+    background-color: #ffffff;
+    color: #0b2545;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Subtle Architectural Texture over Sapphire Hero */
+.hw-grain {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+}
+
+/* Crisp Full-Color Photography with Smooth Zoom */
+.hw-photo {
+    transition: transform 0.75s cubic-bezier(0.19, 1, 0.22, 1), filter 0.5s ease;
+}
+
+.group:hover .hw-photo {
+    transform: scale(1.06);
+    filter: saturate(1.1);
+}
+
+/* Sharp Architectural Cards */
+.hw-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(11, 37, 69, 0.11);
+    border-radius: 2px;
+    transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.35s ease;
+}
+
+.hw-card:hover {
+    border-color: #007bff;
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px -20px rgba(11, 59, 107, 0.22);
+}
+
+/* Keep legacy ep-* button/card classes harmonious for inner pages */
 .ep-btn-orange {
     background-color: #ff6600;
     color: #ffffff;
-    border-radius: 9999px;
-    box-shadow: 0 8px 22px -6px rgba(255, 102, 0, 0.45);
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 2px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
-
 .ep-btn-orange:hover {
-    background-color: #ff7f45;
+    background-color: #0b3b6b;
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px -8px rgba(255, 102, 0, 0.55);
 }
 
 .ep-btn-blue {
     background-color: #007bff;
     color: #ffffff;
-    border-radius: 9999px;
-    box-shadow: 0 8px 22px -6px rgba(0, 123, 255, 0.42);
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 2px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
-
 .ep-btn-blue:hover {
-    background-color: #0066d6;
+    background-color: #0b3b6b;
     transform: translateY(-2px);
 }
 
 .ep-btn-pill {
-    background-color: #f2f2f2;
-    color: #1c1c1c;
-    border-radius: 9999px;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    background-color: #eef4fb;
+    color: #0b2545;
+    border-radius: 2px;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
-
 .ep-btn-pill:hover {
     background-color: #007bff;
     color: #ffffff;
     transform: translateY(-2px);
 }
 
-/* Signature Electrapower Card */
+.ep-btn-arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+a:hover .ep-btn-arrow,
+button:hover .ep-btn-arrow {
+    transform: translateX(5px);
+}
+
 .ep-card {
     background-color: #ffffff;
-    border: 1px solid #ececec;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.055);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    border: 1px solid rgba(11, 37, 69, 0.11);
+    border-radius: 2px;
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .ep-card-hover:hover {
-    transform: translateY(-6px);
-    border-color: rgba(0, 123, 255, 0.3);
-    box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.14);
+    transform: translateY(-5px);
+    border-color: #007bff;
+    box-shadow: 0 22px 46px -20px rgba(11, 59, 107, 0.2);
 }
 
-/* Hero Banner Slides */
+/* Sapphire Spotlight Pillar */
+.ep-spotlight-card {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.055);
+    border-top: 2px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(59, 155, 255, 0.22), transparent 48%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.ep-spotlight-card:hover {
+    border-top-color: #ff6600;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+.ep-spotlight-card:hover::before {
+    opacity: 1;
+}
+
+/* Hero Banner Slides + Ken Burns */
 .ep-slide {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.65s ease, visibility 0.65s ease;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
 }
 
 .ep-slide.is-active {
@@ -123,41 +496,229 @@
     pointer-events: auto;
 }
 
-/* Soft image zoom hover */
+.ep-hero-bg-img {
+    transform: scale(1.02);
+}
+
+.ep-slide.is-active .ep-hero-bg-img {
+    animation: hwKenBurns 12s ease-out forwards;
+}
+
+@keyframes hwKenBurns {
+    0% { transform: scale(1.02); }
+    100% { transform: scale(1.1); }
+}
+
+.ep-hero-stagger {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.19, 1, 0.22, 1), transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-slide.is-active .ep-hero-stagger {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ep-slide.is-active .ep-hero-stagger-1 { transition-delay: 280ms; }
+.ep-slide.is-active .hw-stagger-meta { transition-delay: 380ms; }
+
+/* Minimal Rectangular Slide Progress Ticks */
+.ep-dot {
+    position: relative;
+    height: 3px;
+    width: 24px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+    transition: width 0.35s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.25s ease;
+}
+
+.ep-dot:hover {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.ep-dot.is-active {
+    width: 58px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.ep-dot-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #ffffff;
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.ep-dot.is-active .ep-dot-fill {
+    animation: epDotProgress var(--ep-slide-dur, 6500ms) linear forwards;
+}
+
+.ep-hero-paused .ep-dot.is-active .ep-dot-fill {
+    animation-play-state: paused;
+}
+
+@keyframes epDotProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* Infinite Smooth Editorial Marquee */
+.ep-marquee-wrap {
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.ep-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: epMarquee 28s linear infinite;
+    will-change: transform;
+}
+
+.ep-marquee-wrap:hover .ep-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes epMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
 .ep-img-zoom {
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .group:hover .ep-img-zoom {
     transform: scale(1.06);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal Variants */
 .ep-reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.19, 1, 0.22, 1), transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.ep-reveal.is-visible {
+.ep-reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1), transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1), transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-reveal-scale {
+    opacity: 0;
+    transform: scale(0.97) translateY(18px);
+    transition: opacity 0.75s cubic-bezier(0.19, 1, 0.22, 1), transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-reveal.is-visible,
+.ep-reveal-left.is-visible,
+.ep-reveal-right.is-visible,
+.ep-reveal-scale.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Subtle dot pattern for testimonial background */
 .ep-map-bg {
-    background-color: #f7f7f7;
-    background-image: radial-gradient(rgba(0, 123, 255, 0.12) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-color: #f4f8fc;
+    background-image: radial-gradient(rgba(0, 123, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.ep-dot-accent {
+    background-image: radial-gradient(rgba(0, 123, 255, 0.28) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+}
+
+@keyframes hwFloatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.ep-float-badge {
+    animation: hwFloatSlow 5.4s ease-in-out infinite;
+}
+
+.ep-float-badge-delayed {
+    animation: hwFloatSlow 6.6s ease-in-out infinite;
+    animation-delay: 1.4s;
+}
+
+@keyframes hwBeaconPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.72); }
+    70% { box-shadow: 0 0 0 8px rgba(255, 102, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
+}
+
+.ep-beacon {
+    animation: hwBeaconPulse 2.2s ease-out infinite;
+}
+
+@keyframes hwOrbDrift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(18px, -20px, 0) scale(1.06); }
+}
+
+.ep-orb-slow {
+    animation: hwOrbDrift 12s ease-in-out infinite;
+}
+
+.ep-orb-slower {
+    animation: hwOrbDrift 16s ease-in-out infinite reverse;
+}
+
+.ep-btn-glass {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    border-radius: 2px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ep-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-2px);
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ep-reveal {
+    .ep-reveal,
+    .ep-reveal-left,
+    .ep-reveal-right,
+    .ep-reveal-scale,
+    .ep-hero-stagger,
+    .hw-mask-inner,
+    .hw-bar {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
     }
     .ep-slide {
         transition: none !important;
+    }
+    .ep-slide.is-active .ep-hero-bg-img,
+    .ep-marquee-track,
+    .ep-dot.is-active .ep-dot-fill {
+        animation: none !important;
     }
 }
 

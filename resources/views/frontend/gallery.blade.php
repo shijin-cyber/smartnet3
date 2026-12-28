@@ -5,25 +5,28 @@
 
 @section('content')
     <!-- Hero -->
-    <section class="relative bg-[#1C1C1C] text-white py-16 sm:py-24 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#1C1C1C]/92 to-[#034470]/50 pointer-events-none"></div>
-        <div class="relative max-w-[1360px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div class="lg:col-span-7 space-y-5">
+    <section class="relative bg-gradient-to-br from-[#082C54] via-[#0B3B6B] to-[#0F5298] text-white py-20 sm:py-28 overflow-hidden">
+        <div class="absolute -top-24 right-[8%] w-[420px] h-[420px] rounded-full bg-[#3B9BFF]/22 blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-[5%] w-[320px] h-[320px] rounded-full bg-[#FF6600]/16 blur-[110px] pointer-events-none"></div>
+        <div class="hw-grain absolute inset-0 opacity-60"></div>
+        <div class="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
                 @if($page?->hero_badge)
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF7F45]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#FF6600]"></span>
+                    <span class="inline-flex items-center gap-2.5 font-mono-label text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFB07C]">
+                        <span class="w-2 h-2 bg-[#FF6600]"></span>
                         {{ $page->hero_badge }}
                     </span>
                 @endif
-                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold uppercase tracking-[-0.03em] leading-[0.98] text-white">
                     {{ $page?->hero_title }}
                 </h1>
-                <p class="text-[16px] text-[#D4D4D4] leading-relaxed max-w-2xl">{{ $page?->hero_subtitle }}</p>
+                <div class="h-[3px] w-24 bg-gradient-to-r from-[#FF6600] to-[#3B9BFF]"></div>
+                <p class="text-[16px] text-white/85 leading-relaxed max-w-2xl">{{ $page?->hero_subtitle }}</p>
             </div>
             <div class="lg:col-span-5">
                 @if($page?->hero_image)
-                    <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15 group">
-                        <img src="{{ \App\Models\SiteSetting::mediaUrl($page->hero_image) }}" alt="{{ $page->title }}" class="w-full h-auto ep-img-zoom">
+                    <div class="overflow-hidden shadow-[0_24px_60px_-20px_rgba(4,20,40,0.55)] border border-white/20 group bg-[#082C54]">
+                        <img src="{{ \App\Models\SiteSetting::mediaUrl($page->hero_image) }}" alt="{{ $page->title }}" class="w-full h-auto hw-photo">
                     </div>
                 @endif
             </div>
@@ -31,25 +34,25 @@
     </section>
 
     <!-- Filter & Grid -->
-    <section class="py-16 sm:py-24 bg-[#F7F7F7]">
-        <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 ep-reveal">
+    <section class="py-16 sm:py-24 bg-[#F4F8FC]">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#0B2545]/12 ep-reveal">
                 <div>
-                    <div class="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FF6600] mb-2">
+                    <div class="inline-flex items-center gap-2.5 font-mono-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF6600] mb-2">
                         <span class="w-8 h-[2px] bg-[#FF6600]"></span>
                         <span>{{ $page?->section_1_subtitle ?: 'PORTFOLIO' }}</span>
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-[#1C1C1C] tracking-tight">{{ $page?->section_1_title }}</h2>
-                    <p class="mt-1.5 text-[14.5px] text-[#555555]">{{ $page?->section_1_content }}</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[#0B2545] tracking-[-0.025em]">{{ $page?->section_1_title }}</h2>
+                    <p class="mt-1.5 text-[14.5px] text-[#52647A]">{{ $page?->section_1_content }}</p>
                 </div>
 
                 @if($categories->isNotEmpty())
-                    <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('gallery') }}" class="px-5 py-2 text-[12px] font-semibold uppercase tracking-wide {{ !$selectedCategory || $selectedCategory === 'all' ? 'ep-btn-blue' : 'ep-btn-pill' }}">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <a href="{{ route('gallery') }}" class="py-2 border-b-2 font-display text-[12px] font-bold uppercase tracking-[0.1em] transition {{ !$selectedCategory || $selectedCategory === 'all' ? 'border-[#FF6600] text-[#0B2545]' : 'border-transparent text-[#52647A] hover:text-[#007BFF]' }}">
                             All
                         </a>
                         @foreach($categories as $cat)
-                            <a href="{{ route('gallery', ['category' => $cat]) }}" class="px-5 py-2 text-[12px] font-semibold uppercase tracking-wide {{ $selectedCategory === $cat ? 'ep-btn-blue' : 'ep-btn-pill' }}">
+                            <a href="{{ route('gallery', ['category' => $cat]) }}" class="py-2 border-b-2 font-display text-[12px] font-bold uppercase tracking-[0.1em] transition {{ $selectedCategory === $cat ? 'border-[#FF6600] text-[#0B2545]' : 'border-transparent text-[#52647A] hover:text-[#007BFF]' }}">
                                 {{ $cat }}
                             </a>
                         @endforeach
@@ -61,23 +64,28 @@
                 @forelse($items as $idx => $item)
                     @php $imgUrl = \App\Models\SiteSetting::mediaUrl($item->image_path); @endphp
                     <button type="button"
-                            onclick="openGalleryModal(@js($imgUrl), @js($item->title), @js($item->category), @js($item->caption))"
-                            class="group text-left ep-card ep-card-hover overflow-hidden cursor-pointer flex flex-col ep-reveal"
+                            data-gallery-idx="{{ $idx }}"
+                            data-gallery-src="{{ $imgUrl }}"
+                            data-gallery-title="{{ $item->title }}"
+                            data-gallery-category="{{ $item->category }}"
+                            data-gallery-caption="{{ $item->caption }}"
+                            onclick="openGalleryByIndex({{ $idx }})"
+                            class="group text-left hw-card overflow-hidden cursor-pointer flex flex-col ep-reveal"
                             style="transition-delay: {{ ($idx % 3) * 50 }}ms">
-                        <div class="h-56 w-full bg-[#1C1C1C] relative overflow-hidden">
-                            <img src="{{ $imgUrl }}" alt="{{ $item->alt_text ?: $item->title }}" class="w-full h-full object-cover ep-img-zoom">
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#007BFF] text-white text-[10.5px] font-semibold uppercase">{{ $item->category }}</span>
-                            <span class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-[#1C1C1C] flex items-center justify-center font-bold group-hover:bg-[#FF6600] group-hover:text-white transition">↗</span>
+                        <div class="aspect-[16/10] w-full bg-[#0B3B6B] relative overflow-hidden">
+                            <img src="{{ $imgUrl }}" alt="{{ $item->alt_text ?: $item->title }}" class="w-full h-full object-cover hw-photo">
+                            <span class="absolute top-4 left-4 px-3 py-1 bg-[#007BFF] text-white font-mono-label text-[10px] font-semibold uppercase tracking-[0.1em]">{{ $item->category }}</span>
+                            <span class="absolute top-4 right-4 w-9 h-9 bg-white/95 text-[#0B2545] flex items-center justify-center font-bold group-hover:bg-[#FF6600] group-hover:text-white transition">↗</span>
                         </div>
-                        <div class="p-5 flex-1">
-                            <h3 class="text-[16px] font-bold text-[#1C1C1C] group-hover:text-[#007BFF] transition">{{ $item->title }}</h3>
+                        <div class="p-6 flex-1">
+                            <h3 class="font-display text-[17px] font-extrabold uppercase tracking-[-0.01em] text-[#0B2545] group-hover:text-[#007BFF] transition">{{ $item->title }}</h3>
                             @if($item->caption)
-                                <p class="mt-1.5 text-[13.5px] text-[#555555] line-clamp-2 leading-relaxed">{{ $item->caption }}</p>
+                                <p class="mt-2 text-[13.5px] text-[#52647A] line-clamp-2 leading-relaxed">{{ $item->caption }}</p>
                             @endif
                         </div>
                     </button>
                 @empty
-                    <div class="col-span-full ep-card p-12 text-center text-sm text-[#666666]">
+                    <div class="col-span-full hw-card p-12 text-center text-sm text-[#52647A]">
                         No gallery items found in this category.
                     </div>
                 @endforelse
@@ -85,17 +93,31 @@
         </div>
     </section>
 
-    <!-- Lightbox Modal -->
-    <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closeGalleryModal()">
-        <div class="max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
-            <div class="relative bg-[#1C1C1C]">
+    <!-- Upgraded Lightbox Modal (Keyboard Esc / Prev / Next) -->
+    <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-[#061B33]/92 backdrop-blur-md p-4 flex items-center justify-center" onclick="if(event.target === this) closeGalleryModal()">
+        <div class="max-w-5xl w-full bg-white overflow-hidden shadow-2xl border border-white/15">
+            <div class="relative bg-[#082C54] flex items-center justify-center">
                 <img id="modalImage" src="" alt="" class="w-full max-h-[68vh] object-contain mx-auto">
-                <button type="button" onclick="closeGalleryModal()" class="absolute top-4 right-4 px-4 py-2 ep-btn-orange text-xs font-bold uppercase cursor-pointer">Close ×</button>
+
+                <button type="button" onclick="stepGallery(-1)" aria-label="Previous image" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#082C54]/80 hover:bg-[#FF6600] border border-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" onclick="stepGallery(1)" aria-label="Next image" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#082C54]/80 hover:bg-[#FF6600] border border-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <button type="button" onclick="closeGalleryModal()" class="absolute top-4 right-4 px-4 py-2 bg-[#FF6600] hover:bg-white hover:text-[#0B2545] text-white font-display text-xs font-bold uppercase tracking-[0.08em] transition cursor-pointer">
+                    Close ×
+                </button>
+                <span id="modalCounter" class="absolute bottom-4 left-4 px-3 py-1 bg-[#082C54]/85 border border-white/20 text-white font-mono-label text-[11px] font-semibold"></span>
             </div>
-            <div class="p-6">
-                <span id="modalCategory" class="px-3 py-1 rounded-full bg-[#007BFF] text-white text-[10.5px] font-semibold uppercase"></span>
-                <h3 id="modalTitle" class="mt-3 text-xl font-bold text-[#1C1C1C]"></h3>
-                <p id="modalCaption" class="mt-1.5 text-[14px] text-[#555555]"></p>
+            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="modalCategory" class="inline-block px-3 py-1 bg-[#007BFF] text-white font-mono-label text-[10px] font-semibold uppercase tracking-[0.1em]"></span>
+                    <h3 id="modalTitle" class="mt-2.5 font-display text-xl font-extrabold uppercase text-[#0B2545]"></h3>
+                    <p id="modalCaption" class="mt-1 text-[14px] text-[#52647A]"></p>
+                </div>
+                <span class="hidden sm:inline font-mono-label text-[10.5px] uppercase tracking-[0.1em] text-[#7A8BA0] shrink-0">Use ← → or Esc</span>
             </div>
         </div>
     </div>
@@ -103,15 +125,42 @@
 
 @push('scripts')
 <script>
-    function openGalleryModal(src, title, category, caption) {
-        document.getElementById('modalImage').src = src;
-        document.getElementById('modalTitle').textContent = title;
-        document.getElementById('modalCategory').textContent = category || '';
-        document.getElementById('modalCaption').textContent = caption || '';
-        document.getElementById('galleryModal').classList.remove('hidden');
+    let galleryIdx = 0;
+    const getGalleryCards = () => Array.from(document.querySelectorAll('[data-gallery-idx]'));
+
+    function renderGalleryModal(index) {
+        const cards = getGalleryCards();
+        if (!cards.length) return;
+        galleryIdx = (index + cards.length) % cards.length;
+        const card = cards[galleryIdx];
+        document.getElementById('modalImage').src = card.dataset.gallerySrc || '';
+        document.getElementById('modalTitle').textContent = card.dataset.galleryTitle || '';
+        document.getElementById('modalCategory').textContent = card.dataset.galleryCategory || '';
+        document.getElementById('modalCaption').textContent = card.dataset.galleryCaption || '';
+        document.getElementById('modalCounter').textContent = `${String(galleryIdx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
     }
+
+    function openGalleryByIndex(index) {
+        renderGalleryModal(index);
+        document.getElementById('galleryModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function stepGallery(delta) {
+        renderGalleryModal(galleryIdx + delta);
+    }
+
     function closeGalleryModal() {
         document.getElementById('galleryModal').classList.add('hidden');
+        document.body.style.overflow = '';
     }
+
+    document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('galleryModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeGalleryModal();
+        if (e.key === 'ArrowLeft') stepGallery(-1);
+        if (e.key === 'ArrowRight') stepGallery(1);
+    });
 </script>
 @endpush

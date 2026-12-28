@@ -1,2 +1,10 @@
 *
 !.gitignore
+!cms/
+cms/*
+!cms/smartnet-live/
+!cms/smartnet-live/*
+!cms/brand/
+cms/brand/*
+!cms/brand/smartnet-transparent.png
+!cms/brand/smartnet-white.png

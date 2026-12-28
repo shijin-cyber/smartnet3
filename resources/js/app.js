@@ -38,8 +38,52 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Electrapower UI: Scroll Reveal
-    const revealEls = document.querySelectorAll('.ep-reveal');
+    // Smartnet UI: Top Scroll Progress Bar, Sticky Header Elevation, Back-to-Top & Hero Parallax
+    const scrollProgress = document.getElementById('epScrollProgress');
+    const epHeader = document.getElementById('epHeader');
+    const backToTop = document.getElementById('epBackToTop');
+    const parallaxEls = document.querySelectorAll('[data-hw-parallax]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (scrollProgress || epHeader || backToTop || parallaxEls.length) {
+        let ticking = false;
+        const updateScrollUI = () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            if (scrollProgress) {
+                const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+                scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+            }
+            if (epHeader) {
+                epHeader.classList.toggle('is-scrolled', scrollTop > 20);
+            }
+            if (backToTop) {
+                const show = scrollTop > 420;
+                backToTop.classList.toggle('opacity-0', !show);
+                backToTop.classList.toggle('translate-y-3', !show);
+                backToTop.classList.toggle('pointer-events-none', !show);
+            }
+            if (parallaxEls.length && !reduceMotion && scrollTop < window.innerHeight * 1.2) {
+                const offset = (scrollTop * 0.14).toFixed(1);
+                parallaxEls.forEach((el) => {
+                    el.style.transform = `translate3d(0, ${offset}px, 0)`;
+                });
+            }
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateScrollUI);
+            }
+        }, { passive: true });
+        updateScrollUI();
+    }
+    backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Halwill UI: Scroll Reveal (Up / Left / Right / Scale / Thick Horizontal Bars)
+    const revealEls = document.querySelectorAll('.ep-reveal, .ep-reveal-left, .ep-reveal-right, .ep-reveal-scale, .hw-bar:not(.hw-bar-hero)');
     if (revealEls.length > 0 && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const io = new IntersectionObserver(
             (entries) => {
@@ -50,11 +94,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
     } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Smartnet UI: Cursor-Follow Spotlight Glow on Dark Feature Cards
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.ep-spotlight-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+            });
+        });
     }
 
     // Electrapower UI: Formatted Stats Count-Up
